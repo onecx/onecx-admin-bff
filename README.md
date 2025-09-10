@@ -1,2 +1,2 @@
 # onecx-admin-bff
-OneCx Admin BFF
+OneCX Admin BFF
