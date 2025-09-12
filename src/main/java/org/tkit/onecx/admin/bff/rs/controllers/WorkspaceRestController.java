@@ -10,9 +10,9 @@ import org.eclipse.microprofile.rest.client.inject.RestClient;
 import org.jboss.resteasy.reactive.ClientWebApplicationException;
 import org.jboss.resteasy.reactive.RestResponse;
 import org.jboss.resteasy.reactive.server.ServerExceptionMapper;
+import org.tkit.onecx.admin.bff.rs.interceptors.ExchangeToken;
 import org.tkit.onecx.admin.bff.rs.mappers.ExceptionMapper;
 import org.tkit.onecx.admin.bff.rs.mappers.WorkspaceMapper;
-import org.tkit.onecx.admin.bff.rs.services.KeycloakTokenExchange;
 import org.tkit.quarkus.log.cdi.LogService;
 
 import gen.org.tkit.onecx.admin.bff.rs.internal.WorkspaceApiService;
@@ -20,7 +20,6 @@ import gen.org.tkit.onecx.admin.bff.rs.internal.model.*;
 import gen.org.tkit.onecx.workspace.client.api.WorkspaceInternalApi;
 import gen.org.tkit.onecx.workspace.client.model.Workspace;
 import gen.org.tkit.onecx.workspace.client.model.WorkspacePageResult;
-import io.quarkus.logging.Log;
 import lombok.extern.slf4j.Slf4j;
 
 @ApplicationScoped
@@ -39,12 +38,9 @@ public class WorkspaceRestController implements WorkspaceApiService {
     @Inject
     ExceptionMapper exceptionMapper;
 
-    @Inject
-    KeycloakTokenExchange exchangeService;
-
     @Override
+    @ExchangeToken
     public Response createWorkspace(CreateWorkspaceRequestDTO createWorkspaceRequestDTO, String orgId) {
-        exchangeService.exchangeToken(orgId);
         try (Response response = workspaceApi.createWorkspace(workspaceMapper.map(createWorkspaceRequestDTO.getResource()))) {
             CreateWorkspaceResponseDTO responseDTO = workspaceMapper.mapToCreate(response.readEntity(Workspace.class));
             return Response.status(response.getStatus()).entity(responseDTO).build();
@@ -52,8 +48,8 @@ public class WorkspaceRestController implements WorkspaceApiService {
     }
 
     @Override
+    @ExchangeToken
     public Response searchWorkspaces(SearchWorkspacesRequestDTO searchWorkspacesRequestDTO, String orgId) {
-        exchangeService.exchangeToken(orgId);
         try (Response response = workspaceApi.searchWorkspace(workspaceMapper.mapSearchRequest(searchWorkspacesRequestDTO))) {
             SearchWorkspacesResponseDTO responseDTO = workspaceMapper
                     .mapPageResult(response.readEntity(WorkspacePageResult.class));
