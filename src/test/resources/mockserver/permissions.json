@@ -15,10 +15,46 @@
         "json": {
           "appId": "onecx-admin-bff",
           "permissions": {
-            "themes": [
-              "read",
-              "write",
-              "delete"
+            "theme": [
+              "admin-read",
+              "admin-write",
+              "admin-delete"
+            ],
+            "workspace": [
+              "admin-read",
+              "admin-write",
+              "admin-delete"
+            ],
+            "permissions": [
+              "admin-write",
+              "admin-read"
+            ]
+          }
+        },
+        "contentType": "application/json"
+      }
+    }
+  },
+  {
+    "id": "3",
+    "httpRequest": {
+      "path": "/v1/permissions/user/applications/onecx-admin-bff"
+    },
+    "httpResponse": {
+      "body": {
+        "type": "JSON",
+        "json": {
+          "appId": "onecx-admin-bff",
+          "permissions": {
+            "theme": [
+              "admin-read",
+              "admin-write",
+              "admin-delete"
+            ],
+            "workspace": [
+              "admin-read",
+              "admin-write",
+              "admin-delete"
             ],
             "permissions": [
               "admin-write",
@@ -38,16 +74,20 @@
           "bob"
         ]
       },
-      "path": "/v1/permissions/user/applications/onecx-theme-bff"
+      "path": "/v1/permissions/user/applications/onecx-admin-bff"
     },
     "httpResponse": {
       "body": {
         "type": "JSON",
         "json": {
-          "appId": "onecx-theme-bff",
+          "appId": "onecx-admin-bff",
           "permissions": {
-            "themes": [
-              "read"
+            "theme": [
+              "admin-read"
+            ],
+            "workspace": [
+              "admin-read",
+              "admin-write"
             ],
             "permissions": [
               "admin-write",

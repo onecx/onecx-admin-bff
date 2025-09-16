@@ -9,7 +9,6 @@ import jakarta.interceptor.Interceptor;
 import jakarta.ws.rs.client.ClientRequestContext;
 import jakarta.ws.rs.client.ClientRequestFilter;
 
-import io.quarkus.logging.Log;
 import lombok.extern.slf4j.Slf4j;
 
 @ApplicationScoped
@@ -23,7 +22,7 @@ public class IdTokenRequestFilter implements ClientRequestFilter {
     @Override
     public void filter(ClientRequestContext requestContext) {
         String token = tokenHolder.getIdToken();
-        if (token != null && !token.isBlank()) {
+        if (token != null) {
             requestContext.getHeaders().replace("apm-principal-token", List.of(token));
         }
     }

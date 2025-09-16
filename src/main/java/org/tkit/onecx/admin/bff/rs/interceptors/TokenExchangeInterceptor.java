@@ -7,7 +7,7 @@ import jakarta.interceptor.Interceptor;
 import jakarta.interceptor.InvocationContext;
 import jakarta.ws.rs.core.HttpHeaders;
 
-import org.tkit.onecx.admin.bff.rs.services.KeycloakTokenExchange;
+import org.tkit.onecx.admin.bff.rs.services.TokenExchange;
 
 @ExchangeToken
 @Interceptor
@@ -18,7 +18,7 @@ public class TokenExchangeInterceptor {
     HttpHeaders headers;
 
     @Inject
-    KeycloakTokenExchange exchangeService;
+    TokenExchange exchangeService;
 
     @AroundInvoke
     public Object intercept(InvocationContext ctx) throws Exception {

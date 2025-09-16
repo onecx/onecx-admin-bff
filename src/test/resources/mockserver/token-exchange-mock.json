@@ -1,0 +1,27 @@
+[
+  {
+    "id": "200",
+    "httpRequest": {
+      "headers": {
+        "apm-principal-token": [
+          "alice"
+        ]
+      },
+      "path": "/realms/onecx/protocol/openid-connect/token"
+    },
+    "httpResponse": {
+      "body": {
+        "type": "JSON",
+        "json": {
+          "access_token": "updatedToken",
+          "expires_in": 300,
+          "refresh_expires_in": 1800,
+          "token_type": "Bearer",
+          "not-before-policy": 0,
+          "scope": "openid tenant4000"
+        },
+        "contentType": "application/json"
+      }
+    }
+  }
+]

@@ -17,7 +17,8 @@ import org.tkit.quarkus.log.cdi.LogService;
 
 import gen.org.tkit.onecx.admin.bff.rs.internal.WorkspaceApiService;
 import gen.org.tkit.onecx.admin.bff.rs.internal.model.*;
-import gen.org.tkit.onecx.workspace.client.api.WorkspaceInternalApi;
+import gen.org.tkit.onecx.workspace.client.api.WorkspaceAdminApi;
+import gen.org.tkit.onecx.workspace.client.model.CreateWorkspaceResponse;
 import gen.org.tkit.onecx.workspace.client.model.Workspace;
 import gen.org.tkit.onecx.workspace.client.model.WorkspacePageResult;
 import lombok.extern.slf4j.Slf4j;
@@ -30,7 +31,7 @@ public class WorkspaceRestController implements WorkspaceApiService {
 
     @Inject
     @RestClient
-    WorkspaceInternalApi workspaceApi;
+    WorkspaceAdminApi workspaceApi;
 
     @Inject
     WorkspaceMapper workspaceMapper;
@@ -42,18 +43,44 @@ public class WorkspaceRestController implements WorkspaceApiService {
     @ExchangeToken
     public Response createWorkspace(CreateWorkspaceRequestDTO createWorkspaceRequestDTO, String orgId) {
         try (Response response = workspaceApi.createWorkspace(workspaceMapper.map(createWorkspaceRequestDTO.getResource()))) {
-            CreateWorkspaceResponseDTO responseDTO = workspaceMapper.mapToCreate(response.readEntity(Workspace.class));
+            CreateWorkspaceResponseDTO responseDTO = workspaceMapper
+                    .mapToCreate(response.readEntity(CreateWorkspaceResponse.class));
             return Response.status(response.getStatus()).entity(responseDTO).build();
         }
     }
 
     @Override
     @ExchangeToken
+    public Response deleteWorkspace(String id) {
+        try (Response response = workspaceApi.deleteWorkspace(id)) {
+            return Response.status(response.getStatus()).build();
+        }
+    }
+
+    @Override
+    public Response getWorkspaceById(String id) {
+        try (Response response = workspaceApi.getWorkspaceById(id)) {
+            return Response.status(response.getStatus()).entity(workspaceMapper.map(response.readEntity(Workspace.class)))
+                    .build();
+        }
+    }
+
+    @Override
     public Response searchWorkspaces(SearchWorkspacesRequestDTO searchWorkspacesRequestDTO, String orgId) {
-        try (Response response = workspaceApi.searchWorkspace(workspaceMapper.mapSearchRequest(searchWorkspacesRequestDTO))) {
+        try (Response response = workspaceApi
+                .searchWorkspacesByCriteria(workspaceMapper.mapSearchRequest(searchWorkspacesRequestDTO))) {
             SearchWorkspacesResponseDTO responseDTO = workspaceMapper
                     .mapPageResult(response.readEntity(WorkspacePageResult.class));
             return Response.status(response.getStatus()).entity(responseDTO).build();
+        }
+    }
+
+    @Override
+    @ExchangeToken
+    public Response updateWorkspace(String id, UpdateWorkspaceRequestDTO updateWorkspaceRequestDTO) {
+        try (Response response = workspaceApi.updateWorkspace(id, workspaceMapper.mapUpdate(updateWorkspaceRequestDTO))) {
+            return Response.status(response.getStatus())
+                    .entity(workspaceMapper.mapUpdate(response.readEntity(UpdateWorkspaceResponseDTO.class))).build();
         }
     }
 

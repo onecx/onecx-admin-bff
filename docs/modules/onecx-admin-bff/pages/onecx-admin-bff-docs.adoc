@@ -15,6 +15,7 @@ quarkus.http.auth.permission.default.policy=authenticated
 onecx.permissions.application-id=${quarkus.application.name}
 org.eclipse.microprofile.rest.client.propagateHeaders=apm-principal-token
 %prod.quarkus.rest-client.onecx_workspace_svc.url=http://onecx-workspace-svc:8080
+%prod.quarkus.rest-client.onecx_theme_svc.url=http://onecx-theme-svc:8080
 %prod.quarkus.rest-client.keycloak_client.url=http://keycloak-app
 quarkus.openapi-generator.codegen.input-base-dir=target/tmp/openapi
 quarkus.openapi-generator.codegen.spec.onecx_workspace_svc_yaml.config-key=onecx_workspace_svc
@@ -23,15 +24,21 @@ quarkus.openapi-generator.codegen.spec.onecx_workspace_svc_yaml.return-response=
 quarkus.openapi-generator.codegen.spec.onecx_workspace_svc_yaml.additional-api-type-annotations=@org.eclipse.microprofile.rest.client.annotation.RegisterClientHeaders;@org.eclipse.microprofile.rest.client.annotation.RegisterProvider(org.tkit.onecx.admin.bff.rs.filters.IdTokenRequestFilter.class);
 quarkus.openapi-generator.codegen.spec.onecx_workspace_svc_yaml.additional-model-type-annotations=@io.quarkus.runtime.annotations.RegisterForReflection;
 quarkus.openapi-generator.codegen.spec.onecx_workspace_svc_yaml.enable-security-generation=false
+quarkus.openapi-generator.codegen.spec.onecx_theme_svc_yaml.config-key=onecx_theme_svc
+quarkus.openapi-generator.codegen.spec.onecx_theme_svc_yaml.base-package=gen.org.tkit.onecx.theme.client
+quarkus.openapi-generator.codegen.spec.onecx_theme_svc_yaml.return-response=true
+quarkus.openapi-generator.codegen.spec.onecx_theme_svc_yaml.additional-api-type-annotations=@org.eclipse.microprofile.rest.client.annotation.RegisterClientHeaders;@org.eclipse.microprofile.rest.client.annotation.RegisterProvider(org.tkit.onecx.admin.bff.rs.filters.IdTokenRequestFilter.class);
+quarkus.openapi-generator.codegen.spec.onecx_theme_svc_yaml.additional-model-type-annotations=@io.quarkus.runtime.annotations.RegisterForReflection;
+quarkus.openapi-generator.codegen.spec.onecx_theme_svc_yaml.enable-security-generation=false
 quarkus.openapi-generator.codegen.spec.keycloak_token_exchange_yaml.config-key=keycloak_client
 quarkus.openapi-generator.codegen.spec.keycloak_token_exchange_yaml.base-package=gen.org.tkit.onecx.keycloak.client
 quarkus.openapi-generator.codegen.spec.keycloak_token_exchange_yaml.return-response=true
 quarkus.openapi-generator.codegen.spec.keycloak_token_exchange_yaml.additional-api-type-annotations=@org.eclipse.microprofile.rest.client.annotation.RegisterClientHeaders;
 quarkus.openapi-generator.codegen.spec.keycloak_token_exchange_yaml.additional-model-type-annotations=@io.quarkus.runtime.annotations.RegisterForReflection;
 quarkus.openapi-generator.codegen.spec.keycloak_token_exchange_yaml.enable-security-generation=false
-quarkus.log.level=DEBUG
 %prod.quarkus.oidc-client.client-id=${ONECX_OIDC_CLIENT_CLIENT_ID:${quarkus.application.name}}
 %prod.quarkus.rest-client.onecx_workspace_svc.providers=io.quarkus.oidc.client.reactive.filter.OidcClientRequestReactiveFilter
+%prod.quarkus.rest-client.onecx_theme_svc.providers=io.quarkus.oidc.client.reactive.filter.OidcClientRequestReactiveFilter
 ----
 ====
 
@@ -78,10 +85,6 @@ app:
   microservice:
    spec:
     description: OneCX Admin Backend For Frontend
-    name: OneCX Admin BFF
-----
-
-rontend
     name: OneCX Admin BFF
 ----
 

@@ -4,5 +4,7 @@ include::onecx-admin-bff-attributes.adoc[opts=optional]
 
 include::docs.adoc[opts=optional]
 
+=== Configuration
+include::onecx-admin-bff.adoc[opts=optional]
 
 include::onecx-admin-bff-docs.adoc[opts=optional]
