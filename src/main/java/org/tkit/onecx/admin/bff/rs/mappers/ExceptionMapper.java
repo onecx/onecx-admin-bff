@@ -79,4 +79,5 @@ public interface ExceptionMapper {
     default String mapPath(Path path) {
         return path.toString();
     }
+
 }

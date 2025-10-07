@@ -149,7 +149,7 @@
                     </execution>
                 </executions>
                 <configuration>
-                    <additionalProperties>onecx-permissions=true</additionalProperties>
+                    <additionalProperties>onecx-permissions=false</additionalProperties>
                     <generatorName>jaxrs-spec</generatorName>
                     <apiNameSuffix>ApiService</apiNameSuffix>
                     <modelNameSuffix>DTO</modelNameSuffix>
@@ -206,30 +206,6 @@
                             <outputDirectory>target/tmp/openapi</outputDirectory>
                             <outputFileName>onecx-theme-svc.yaml</outputFileName>
                             <skipCache>true</skipCache>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-            <plugin>
-                <artifactId>maven-resources-plugin</artifactId>
-                <version>3.3.1</version>
-                <executions>
-                    <execution>
-                        <id>copy-openapi-client</id>
-                        <phase>generate-sources</phase>
-                        <goals>
-                            <goal>copy-resources</goal>
-                        </goals>
-                        <configuration>
-                            <outputDirectory>${project.build.directory}/tmp/openapi</outputDirectory>
-                            <resources>
-                                <resource>
-                                    <directory>src/main/openapi/clients</directory>
-                                    <includes>
-                                        <include>**/*.yaml</include>
-                                    </includes>
-                                </resource>
-                            </resources>
                         </configuration>
                     </execution>
                 </executions>

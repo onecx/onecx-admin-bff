@@ -23,7 +23,7 @@ public interface AdminConfig {
 
     interface TokenExchangeConfig {
         /**
-         * Enable or disable caching
+         * Enable or disable
          */
         @WithDefault("true")
         @WithName("enabled")

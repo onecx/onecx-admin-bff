@@ -204,12 +204,12 @@ public class ThemeRestControllerTest extends AbstractTest {
                 .when()
                 .auth().oauth2(keycloakClient.getAccessToken(ADMIN))
                 .header(APM_HEADER_PARAM, ADMIN)
-                .header("orgId", "4000")
+                .header("orgId", "5000")
                 .contentType(APPLICATION_JSON)
                 .body(input)
                 .post()
                 .then()
-                .statusCode(Response.Status.NOT_FOUND.getStatusCode());
+                .statusCode(Response.Status.BAD_REQUEST.getStatusCode());
     }
 
     @Test
