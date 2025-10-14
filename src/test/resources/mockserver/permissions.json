@@ -1,0 +1,102 @@
+[
+  {
+    "id": "2",
+    "httpRequest": {
+      "headers": {
+        "apm-principal-token": [
+          "alice"
+        ]
+      },
+      "path": "/v1/permissions/user/applications/onecx-admin-bff"
+    },
+    "httpResponse": {
+      "body": {
+        "type": "JSON",
+        "json": {
+          "appId": "onecx-admin-bff",
+          "permissions": {
+            "theme": [
+              "admin-read",
+              "admin-write",
+              "admin-delete"
+            ],
+            "workspace": [
+              "admin-read",
+              "admin-write",
+              "admin-delete"
+            ],
+            "permissions": [
+              "admin-write",
+              "admin-read"
+            ]
+          }
+        },
+        "contentType": "application/json"
+      }
+    }
+  },
+  {
+    "id": "3",
+    "httpRequest": {
+      "path": "/v1/permissions/user/applications/onecx-admin-bff"
+    },
+    "httpResponse": {
+      "body": {
+        "type": "JSON",
+        "json": {
+          "appId": "onecx-admin-bff",
+          "permissions": {
+            "theme": [
+              "admin-read",
+              "admin-write",
+              "admin-delete"
+            ],
+            "workspace": [
+              "admin-read",
+              "admin-write",
+              "admin-delete"
+            ],
+            "permissions": [
+              "admin-write",
+              "admin-read"
+            ]
+          }
+        },
+        "contentType": "application/json"
+      }
+    }
+  },
+  {
+    "id": "3",
+    "httpRequest": {
+      "headers": {
+        "apm-principal-token": [
+          "bob"
+        ]
+      },
+      "path": "/v1/permissions/user/applications/onecx-admin-bff"
+    },
+    "httpResponse": {
+      "body": {
+        "type": "JSON",
+        "json": {
+          "appId": "onecx-admin-bff",
+          "permissions": {
+            "theme": [
+              "admin-read"
+            ],
+            "workspace": [
+              "admin-read",
+              "admin-write"
+            ],
+            "permissions": [
+              "admin-write",
+              "admin-read"
+            ]
+          }
+        },
+        "contentType": "application/json"
+      }
+    }
+  }
+]

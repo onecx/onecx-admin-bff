@@ -1,0 +1,15 @@
+apiVersion: v2
+name: onecx-admin-bff
+version: 0.0.0
+appVersion: 0.0.0
+description: Onecx admin management bff
+sources:
+  - https://github.com/onecx/onecx-admin-bff
+maintainers:
+  - name: Tkit Developer
+    email: tkit_dev@1000kit.org
+dependencies:
+  - name: helm-quarkus-app
+    alias: app
+    version: ^0
+    repository: oci://ghcr.io/onecx/charts

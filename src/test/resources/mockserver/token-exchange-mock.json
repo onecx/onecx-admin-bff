@@ -1,0 +1,75 @@
+[
+  {
+    "id": "201",
+    "httpRequest": {
+      "method": "GET",
+      "path": "/auth/realms/onecx/.well-known/openid-configuration"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "body": {
+        "type": "JSON",
+        "json": {
+          "issuer": "http://localhost:34743/realms/onecx",
+          "token_endpoint": "http://localhost:34743/realms/onecx/protocol/openid-connect/token",
+          "jwks_uri": "http://localhost:34743/realms/onecx/protocol/openid-connect/certs"
+        },
+        "contentType": "application/json"
+      }
+    }
+  },
+  {
+    "id": "202",
+    "httpRequest": {
+      "method": "POST",
+      "path": "/realms/onecx/protocol/openid-connect/token",
+      "body": {
+        "type": "PARAMETERS",
+        "parameters": {
+          "scope": ["audience tenant4000"]
+        }
+      }
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "body": {
+        "type": "JSON",
+        "json": {
+          "access_token": "updatedToken",
+          "id_token": "updatedToken",
+          "expires_in": 300,
+          "refresh_expires_in": 1800,
+          "token_type": "Bearer",
+          "not-before-policy": 0,
+          "scope": "openid tenant4000"
+        },
+        "contentType": "application/json"
+      }
+    }
+  },
+  {
+    "id": "203",
+    "httpRequest": {
+      "method": "POST",
+      "path": "/realms/onecx/protocol/openid-connect/token",
+      "body": {
+        "type": "PARAMETERS",
+        "parameters": {
+          "scope": ["audience tenant5000"]
+        }
+      }
+    },
+    "httpResponse": {
+      "statusCode": 400,
+      "body": {
+        "type": "JSON",
+        "json": {
+          "error": "invalid_scope",
+          "error_description": "Scope not allowed for this client"
+        },
+        "contentType": "application/json"
+      }
+    }
+  }
+
+]
